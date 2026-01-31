@@ -1,0 +1,25 @@
+curl -X POST \
+  https://us-central1-fcm-push-demo-d4a56.cloudfunctions.net/sendNotificationToTopic \
+  -H "Content-Type: application/json" \
+  -d '{
+    "topic": "general",
+    "title": "Breaking News!",
+    "body": "Something important happened",
+    "data": {
+      "newsId": "12345",
+      "category": "sports"
+    }
+  }'
+
+curl -X POST \
+  https://us-central1-fcm-push-demo-d4a56.cloudfunctions.net/sendNotificationToToken \
+  -H "Content-Type: application/json" \
+  -d '{
+    "token": "e4auAQSSR9yEYmE6D-p9eC:APA91bHb_IqBHaUL1iyyLs0gCjhegEAgMnELzvZuz25KyEXL7uHrx9fz5D-hgg17-7BMM25CunHzXjXZoP5Babcvh1KTxs2HSmhWGOoYTNkdt9XguUWA-PE",
+    "title": "Hello from curl!",
+    "body": "This is a test notification",
+    "data": {
+      "key1": "value1",
+      "key2": "value2"
+    }
+  }'
